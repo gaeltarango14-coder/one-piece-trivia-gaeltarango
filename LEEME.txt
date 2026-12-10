@@ -1,0 +1,16 @@
+ONE PIECE TRIVIA - ARCHIVOS
+
+Contenido:
+1. one_piece_trivia_basico.html
+   Primera versión: 15 preguntas, 3 vidas y puntuación.
+
+2. one_piece_trivia_wanted.html
+   Versión WANTED: 30 preguntas, estilo de cartel de recompensa,
+   preguntas aleatorias, 3 vidas y rangos.
+
+Cómo usar:
+- Extrae el ZIP.
+- Abre cualquiera de los archivos HTML con Chrome, Edge o Firefox.
+- No necesitas instalar nada ni tener internet.
+
+Nota: La versión WANTED incluye preguntas con spoilers de varias sagas.

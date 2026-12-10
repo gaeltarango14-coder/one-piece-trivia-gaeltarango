@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>One Piece Trivia</title>
+<style>
+body {
+  background: #10243b;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  background: #203d5c;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #ffcc33; }
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background: #e9a52c;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover { background: #ffcf55; }
+#result { font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏴‍☠️ ONE PIECE TRIVIA</h1>
+<h3 id="progress">Pregunta 1</h3>
+<p id="lives">❤️❤️❤️</p>
+<h2 id="question">¿Quién es el protagonista?</h2>
+<div id="answers"></div>
+<h2 id="result"></h2>
+<button id="restart" onclick="restart()" hidden>Volver a jugar 🔄</button>
+</div>
+<script>
+const questions = [
+{q:"¿Quién es el protagonista?",a:["Zoro","Monkey D. Luffy","Sanji","Ace"],c:1},
+{q:"¿Quién es el hermano de Luffy?",a:["Shanks","Buggy","Ace","Law"],c:2},
+{q:"¿Qué fruta comió Luffy?",a:["Mera Mera no Mi","Gomu Gomu no Mi","Ope Ope no Mi","Hito Hito no Mi"],c:1},
+{q:"¿Cuál es el sueño de Zoro?",a:["Ser rey","Ser el mejor espadachín","Encontrar el One Piece","Ser marine"],c:1},
+{q:"¿Cómo se llama el barco de los Sombrero de Paja?",a:["Oro Jackson","Thousand Sunny","Red Force","Moby Dick"],c:1},
+{q:"¿Quién es el padre de Luffy?",a:["Garp","Dragon","Roger","Shanks"],c:1},
+{q:"¿Quién es el capitán de los Piratas de Heart?",a:["Kid","Law","Marco","Crocodile"],c:1},
+{q:"¿Qué fruta tiene Ace?",a:["Mera Mera no Mi","Yami Yami no Mi","Goro Goro no Mi","Magu Magu no Mi"],c:0},
+{q:"¿Cómo se llama la isla del cielo?",a:["Dressrosa","Skypiea","Wano","Whole Cake"],c:1},
+{q:"¿Quién es Yamato?",a:["Hija de Kaido","Hermana de Nami","Marine","Princesa de Alabasta"],c:0},
+{q:"¿Quién entrenó a Luffy durante dos años?",a:["Garp","Rayleigh","Shanks","Mihawk"],c:1},
+{q:"¿Qué arma utiliza Nami?",a:["Espadas","Clima-Tact","Rifle","Lanza"],c:1},
+{q:"¿Quién es conocido como el Pelirrojo?",a:["Mihawk","Shanks","Katakuri","King"],c:1},
+{q:"¿Cuál es el nombre del padre de Ace?",a:["Whitebeard","Gol D. Roger","Garp","Dragon"],c:1},
+{q:"¿Quién es el rey de los piratas?",a:["Shanks","Luffy","Gol D. Roger","Kaido"],c:2}
+];
+let current=0, score=0, lives=3;
+function showQuestion(){
+  if(current>=questions.length || lives<=0){endGame();return;}
+  const q=questions[current];
+  document.getElementById("progress").innerText="Pregunta "+(current+1)+" / "+questions.length;
+  document.getElementById("lives").innerText="❤️".repeat(lives);
+  document.getElementById("question").innerText=q.q;
+  const area=document.getElementById("answers"); area.innerHTML="";
+  q.a.forEach((answer,index)=>{
+    const btn=document.createElement("button"); btn.innerText=answer;
+    btn.onclick=()=>checkAnswer(index); area.appendChild(btn);
+  });
+}
+function checkAnswer(index){
+  if(index===questions[current].c){
+    score+=100; document.getElementById("result").innerText="¡CORRECTO! +100 puntos ⭐";
+  } else {
+    lives--; document.getElementById("result").innerText="¡Incorrecto! 💀";
+  }
+  current++;
+  document.querySelectorAll("#answers button").forEach(btn=>btn.disabled=true);
+  setTimeout(()=>{document.getElementById("result").innerText="";showQuestion();},900);
+}
+function endGame(){
+  document.getElementById("question").innerText="¡FIN DE LA AVENTURA! 🏴‍☠️";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("progress").innerText="Puntuación: "+score+" / 1500";
+  document.getElementById("lives").innerText="Vidas restantes: "+lives;
+  const rank=score>=1300?"REY DE LOS PIRATAS 👑":score>=900?"YONKO 🔥":score>=500?"SUPERNOVA ⚔️":"APRENDIZ PIRATA ⚓";
+  document.getElementById("result").innerText=rank;
+  document.getElementById("restart").hidden=false;
+}
+function restart(){
+  current=0;score=0;lives=3;
+  document.getElementById("restart").hidden=true;
+  document.getElementById("result").innerText="";
+  showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
